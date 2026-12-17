@@ -1,0 +1,292 @@
+:root {
+  --bg-page: #f3f5f4;
+  --bg-card: #ffffff;
+  --emerald-dark: #0f2922;
+  --emerald-mid: #173d33;
+  --accent: #1d8a76;
+  --accent-hover: #156c5c;
+  --accent-soft: #e3f3ef;
+  --text-main: #182220;
+  --text-muted: #5c6b67;
+  --border: #dce3e0;
+  --danger: #c93b3b;
+  --danger-soft: #fdeaea;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.15s ease;
+  text-decoration: none;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-white {
+  background: #fff;
+  color: var(--emerald-dark);
+}
+
+.btn-white:hover {
+  background: #eaf1ef;
+}
+
+.btn-outline {
+  background: #fff;
+  border-color: var(--border);
+  color: var(--text-main);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: #f3c6c6;
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* Hero & Top Nav (по макету Figma) */
+.hero {
+  position: relative;
+  background: linear-gradient(125deg, rgba(11, 31, 26, 0.92), rgba(22, 62, 51, 0.86)),
+    url('https://unsplash.com') center/cover;
+  color: #fff;
+  padding: 48px 24px 56px;
+  text-align: center;
+}
+
+.hero-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.hero-logo-box {
+  width: 56px;
+  height: 56px;
+  border: 3px solid #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.hero-title {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  text-align: left;
+  line-height: 1.2;
+  opacity: 0.95;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.hero-desc {
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.subnav {
+  background: var(--emerald-dark);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.subnav-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.subnav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subnav-tab {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.subnav-tab.active, .subnav-tab:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* Основная сетка рабочей области */
+.workspace {
+  max-width: 1240px;
+  margin: 24px auto 60px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(15, 41, 34, 0.04);
+}
+
+/* Слоты времени */
+.slots-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.slot-chip {
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--emerald-dark);
+  cursor: pointer;
+}
+
+.slot-chip:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.slot-chip.busy {
+  background: #ecefed;
+  border-color: #d3d9d6;
+  color: #8b9794;
+  text-decoration: line-through;
+}
+
+/* Модальные окна */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 24, 20, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: var(--text-main);
+}
+
+.form-control {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text-main);
+}
+
+.form-control:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
